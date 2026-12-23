@@ -18,7 +18,7 @@ async function fill(list) {
   const c = await caches.open(STORE), have = new Set((await c.keys()).map((r) => r.url));
   const left = list.filter((p) => !have.has(key(p)));
   let bad = null;
-  await Promise.all(Array.from({ length: 6 }, async () => { while (left.length && !bad) { const p = left.shift(); try { await grab(c, p); } catch (e) { bad = e; } } }));
+  await Promise.all(Array.from({ length: 20 }, async () => { while (left.length) { const p = left.shift(); try { await grab(c, p); } catch (e) { bad = e; } } }));
   if (bad) throw bad;
 }
 let filling = null;

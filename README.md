@@ -4,7 +4,7 @@ Game Android giúp bé lớp 1-2 học tiếng Anh qua hội thoại. Bé chọn
 
 - Bé làm việc ở 5 nơi, phục vụ khách bằng tiếng Anh, kiếm xu, lên cấp nghề và nâng cấp công trình.
 - 8 cư dân đi trên đường để trò chuyện. Tiến trình lưu được ra file để chuyển sang máy khác.
-- Bé nói lại câu đã chọn. Chế độ Dễ (mặc định): bé nói theo thành tiếng là qua, từ nghe đúng được tô xanh. Chế độ Kỹ: đọc mẫu chậm từ chưa đúng, tới khi bé nói đúng cả câu. Phụ huynh có thể tắt phần này.
+- Bé nói lại câu đã chọn. Chế độ Dễ (mặc định): bé nói theo thành tiếng là qua, từ nghe đúng được tô xanh. Chế độ Kỹ: đọc lại cả câu chậm từng từ, tới khi bé nói đúng cả câu. Phụ huynh có thể tắt phần này.
 - Mọi câu đều có chữ và giọng đọc, có thể bật hoặc tắt nghĩa tiếng Việt.
 - Không quảng cáo, game không lưu hay gửi bản thu nào. Riêng phần nói lại câu dùng bộ nhận giọng có sẵn của máy (thường là của Google), bộ này có thể gửi âm thanh qua mạng để nhận dạng.
 - Không có mạng vẫn chơi được: bé tự nói rồi bấm nút, game không chấm.

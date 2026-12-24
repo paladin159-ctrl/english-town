@@ -111,6 +111,8 @@ const GOODS = {
   apple: [1, 'an apple', 'apples', 'quả táo'], banana: [1, 'a banana', 'bananas', 'quả chuối'], orange: [2, 'an orange', 'oranges', 'quả cam'],
   egg: [1, 'an egg', 'eggs', 'quả trứng'], carrot: [1, 'a carrot', 'carrots', 'củ cà rốt'], fish: [3, 'a fish', 'fish', 'con cá'],
   ball: [1, 'a ball', 'balls', 'quả bóng'], kite: [2, 'a kite', 'kites', 'con diều'], bike: [5, 'a bike', 'bikes', 'chiếc xe đạp'], teddy: [3, 'a teddy bear', 'teddy bears', 'con gấu bông'],
+  pizza: [3, 'a pizza', 'pizzas', 'cái pizza'], noodles: [2, 'some noodles', null, 'tô mì'], soup: [2, 'a bowl of soup', 'bowls of soup', 'tô súp'],
+  chicken: [3, 'some chicken', null, 'phần thịt gà'], icecream: [1, 'an ice cream', 'ice creams', 'cây kem'], water: [1, 'a glass of water', 'glasses of water', 'ly nước'],
 };
 const some = (k, n) => (n === 1 ? GOODS[k][1] : `${NUM[n]} ${GOODS[k][2]}`);
 const someVi = (k, n) => `${NUM_VI[n]} ${GOODS[k][3]}`;
@@ -176,6 +178,28 @@ const JOBS = {
       ask(3, 'tom', 'I eat ten cookies every day. Is it good?', 'Mỗi ngày cháu ăn mười cái bánh quy. Có tốt không?', c('no', 'No! Eat fruit and vegetables.', 'Không! Hãy ăn trái cây và rau.'), [c('yes', 'Yes! Eat twenty cookies.', 'Có! Ăn hai mươi cái đi.')], ['cookie', 6]),
       ask(3, 'sue', 'My son can not sleep. What can he drink?', 'Con trai tôi không ngủ được. Cháu uống gì được?', c('milk', 'He can drink warm milk.', 'Cháu có thể uống sữa ấm.'), [c('fish', 'He can drink a fish.', 'Cháu có thể uống con cá.'), c('ball', 'He can drink a ball.', 'Cháu có thể uống quả bóng.')]),
       ask(3, 'joe', 'When do I brush my teeth?', 'Khi nào ông phải đánh răng?', c('tooth', 'In the morning and at night.', 'Buổi sáng và buổi tối.'), [c('cake', 'Only on my birthday.', 'Chỉ vào ngày sinh nhật.')])] },
+  restaurant: { outfit: 'waiter', shelf: ['pizza', 'noodles', 'soup', 'chicken', 'icecream', 'water'],
+    ranks: [['Helper', 'Phụ bàn'], ['Waiter', 'Phục vụ bàn'], ['Head Waiter', 'Trưởng nhóm phục vụ'], ['Restaurant Boss', 'Chủ nhà hàng']],
+    ups: [['pizzaoven', 'pizza oven', 'lò nướng pizza'], ['icecart', 'ice cream cart', 'xe kem'], ['partytable', 'party table', 'bàn tiệc'], ['b_restaurant', 'big restaurant', 'nhà hàng lớn']],
+    orders: [order(1, 'tom', { pizza: 1 }), order(1, 'mia', { icecream: 1 }, 1), order(1, 'joe', { soup: 1 }), order(1, 'sue', { noodles: 1 }, 1), order(1, 'dan', { chicken: 1 }), order(1, 'bill', { water: 1 }, 1),
+      order(2, 'mia', { icecream: 3 }), order(2, 'kate', { pizza: 2 }, 1), order(2, 'sam', { water: 2 }), order(2, 'joe', { soup: 2 }, 1), order(2, 'tom', { icecream: 2 }),
+      order(3, 'sue', { noodles: 1, water: 1 }, 1), order(3, 'dan', { chicken: 1, soup: 1 }), order(3, 'tom', { pizza: 1, icecream: 2 }), order(3, 'kate', { pizza: 2, water: 2 }, 1), order(3, 'bill', { chicken: 1, water: 3 })] },
+  zoo: { outfit: 'keeper',
+    ranks: [['Helper', 'Phụ chăm thú'], ['Zookeeper', 'Người chăm thú'], ['Head Zookeeper', 'Trưởng nhóm chăm thú'], ['Zoo Boss', 'Giám đốc sở thú']],
+    ups: [['birdhouse', 'bird house', 'nhà chim'], ['treehouse', 'tree house', 'nhà trên cây'], ['train', 'zoo train', 'tàu tham quan'], ['b_zoo', 'big zoo gate', 'cổng sở thú lớn']],
+    thanks: ['Thank you, zookeeper!', 'Cảm ơn người chăm thú!'], retry: ['Really? Look again, please.', 'Thật không? Xem lại giúp nhé.'],
+    orders: [
+      ask(1, 'tom', 'Excuse me, what animal is this?', 'Cho hỏi, đây là con gì?', c('elephant', "It's an elephant.", 'Đó là con voi.'), [c('tiger', "It's a tiger.", 'Đó là con hổ.'), c('penguin', "It's a penguin.", 'Đó là chim cánh cụt.')], ['elephant', 1]),
+      ask(1, 'mia', 'How many penguins can you see?', 'Bạn thấy mấy con chim cánh cụt?', c('n3', 'Three penguins.', 'Ba con chim cánh cụt.'), [c('n2', 'Two penguins.', 'Hai con chim cánh cụt.'), c('n4', 'Four penguins.', 'Bốn con chim cánh cụt.')], ['penguin', 3]),
+      ask(1, 'joe', 'What color is the parrot?', 'Con vẹt màu gì?', c('c#86a873', 'The parrot is green.', 'Con vẹt màu xanh lá.'), [c('c#6f9fc8', 'The parrot is blue.', 'Con vẹt màu xanh dương.'), c('c#d9705f', 'The parrot is red.', 'Con vẹt màu đỏ.')], ['parrot', 1]),
+      ask(1, 'sue', 'What animal is this?', 'Đây là con gì?', c('lion', "It's a lion.", 'Đó là sư tử.'), [c('zebra', "It's a zebra.", 'Đó là ngựa vằn.'), c('snake', "It's a snake.", 'Đó là con rắn.')], ['lion', 1]),
+      ask(2, 'mia', 'What do monkeys eat?', 'Con khỉ ăn gì?', c('banana', 'Monkeys eat bananas.', 'Con khỉ ăn chuối.'), [c('ball', 'Monkeys eat balls.', 'Con khỉ ăn quả bóng.'), c('pencil', 'Monkeys eat pencils.', 'Con khỉ ăn bút chì.')], ['monkey', 1]),
+      ask(2, 'tom', 'Can a penguin swim?', 'Chim cánh cụt biết bơi không?', c('yes', 'Yes, it can.', 'Có, nó biết.'), [c('no', "No, it can't.", 'Không, nó không biết.')], ['penguin', 1]),
+      ask(2, 'dan', 'Can an elephant fly?', 'Con voi biết bay không?', c('no', "No, it can't.", 'Không, nó không biết.'), [c('yes', 'Yes, it can.', 'Có, nó biết.')], ['elephant', 1]),
+      ask(2, 'kate', 'Which animal has a long neck?', 'Con vật nào có cổ dài?', c('giraffe', 'The giraffe has a long neck.', 'Hươu cao cổ có cổ dài.'), [c('monkey', 'The monkey has a long neck.', 'Con khỉ có cổ dài.'), c('lion', 'The lion has a long neck.', 'Sư tử có cổ dài.')]),
+      ask(3, 'sam', 'Can I touch the crocodile?', 'Tôi chạm vào cá sấu được không?', c('no', 'No! It has big teeth.', 'Không! Nó có răng to lắm.'), [c('yes', 'Yes! It is a toy.', 'Được! Nó là đồ chơi.')], ['crocodile', 1]),
+      ask(3, 'bill', 'Which animal is black and white?', 'Con vật nào màu đen và trắng?', c('zebra', 'The zebra is black and white.', 'Ngựa vằn màu đen và trắng.'), [c('tiger', 'The tiger is black and white.', 'Con hổ màu đen và trắng.'), c('parrot', 'The parrot is black and white.', 'Con vẹt màu đen và trắng.')]),
+      ask(3, 'tom', 'Which animal has no legs?', 'Con vật nào không có chân?', c('snake', 'The snake has no legs.', 'Con rắn không có chân.'), [c('zebra', 'The zebra has no legs.', 'Ngựa vằn không có chân.'), c('elephant', 'The elephant has no legs.', 'Con voi không có chân.')])] },
 };
 const SELL = { // câu dùng chung khi bán hàng
   give: ['Here you are!', 'Của bạn đây!'], bad: ["Sorry, that's not right.", 'Xin lỗi, chưa đúng rồi.'], much: ['Thank you! How much is it?', 'Cảm ơn! Bao nhiêu tiền?'],

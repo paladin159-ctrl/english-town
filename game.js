@@ -150,31 +150,86 @@ function startScreen() {
 }
 
 // ---------- Thành phố ----------
-const HUB = [672, 430];
-const SPOTS = { // hit: vùng chạm; way: các điểm đi từ quảng trường tới cửa; sign: biển tên; big: công trình lớn [x, chân y, rộng, y biển tên, x biển tên]
-  bakery: { hit: [105, 135, 300, 245], way: [[500, 385], [345, 368]], sign: [398, 104], big: [250, 385, 290, 104, 398] },
-  school: { hit: [535, 80, 275, 205], way: [[672, 345], [672, 300]], sign: [672, 6], big: [672, 292, 370, 6] },
-  clinic: { hit: [975, 155, 275, 215], way: [[850, 395], [1075, 368]], sign: [1108, 96], big: [1112, 378, 330, 50] },
-  park: { hit: [60, 410, 390, 280], way: [[520, 505], [425, 590]], sign: [240, 640], big: [128, 592, 165, 640] },
-  market: { hit: [945, 425, 300, 255], way: [[790, 540], [880, 655], [1035, 672]], sign: [1110, 370], big: [1098, 690, 330, 350] },
+// Bản đồ rộng 3632: phố cũ (0..1344), dãy đất trống để dành (1344..2288), khu sở thú + nhà hàng (từ x = 2288)
+const WORLD = 3632, EAST = 2288;
+const HUB = [672, 430], HUBS = [HUB, [EAST + 672, 430]]; // hai quảng trường
+const ROAD = [HUBS[0], [900, 415], [1130, 430], [1344, 457], [1430, 430], [1550, 407], [1700, 424], [1850, 445], [1960, 443], [2100, 415], [2200, 406], [EAST, 418], [EAST + 240, 418], [EAST + 430, 420], HUBS[1]]; // đường chính nối hai quảng trường
+const SPOTS = { // hit: vùng chạm; way: các điểm đi từ quảng trường tới cửa; sign: biển tên; big: công trình lớn [x, chân y, rộng, y biển tên, x biển tên]; hub: quảng trường gần nhất
+  bakery: { hub: 0, hit: [105, 135, 300, 245], way: [[500, 385], [345, 368]], sign: [398, 104], big: [250, 385, 290, 104, 398] },
+  school: { hub: 0, hit: [535, 80, 275, 205], way: [[672, 345], [672, 300]], sign: [672, 6], big: [672, 292, 370, 6] },
+  clinic: { hub: 0, hit: [975, 155, 275, 215], way: [[850, 395], [1075, 368]], sign: [1108, 96], big: [1112, 378, 330, 50] },
+  park: { hub: 0, hit: [60, 410, 390, 280], way: [[520, 505], [425, 590]], sign: [240, 640], big: [128, 592, 165, 640] },
+  market: { hub: 0, hit: [945, 425, 300, 255], way: [[790, 540], [880, 655], [1035, 672]], sign: [1110, 370], big: [1098, 690, 330, 350] },
+  zoo: { hub: 1, hit: [EAST + 60, 170, 500, 500], way: [[EAST + 665, 575], [EAST + 585, 690], [EAST + 440, 728], [EAST + 318, 712]], sign: [EAST + 305, 418], big: [EAST + 312, 722, 325, 345] },
+  restaurant: { hub: 1, hit: [EAST + 915, 175, 360, 480], way: [[EAST + 815, 545], [EAST + 925, 572], [EAST + 1032, 545]], sign: [EAST + 1080, 106], big: [EAST + 1098, 552, 365, 108] },
 };
-const LANES = [...Object.values(SPOTS).map((s) => s.way), [[560, 520], [672, 640], [610, 740]], [[430, 420], [240, 395], [40, 410]], [[900, 415], [1130, 430], [1310, 455]]];
+// Đất trống để dành xây thêm [tâm x, tâm y, lối vào]: [1598, 291, từ 1690,410], [2060, 304, từ 1980,440], [1588, 556, từ 1690,440], [2037, 601, từ 1950,460]
+const waysOf = (h) => Object.values(SPOTS).filter((s) => s.hub === h).map((s) => s.way);
+// Lối dạo của cư dân quanh mỗi quảng trường; bốn lối đầu là chỗ xuất phát
+const LANES = [
+  [[[430, 420], [240, 395], [40, 410]], [[560, 520], [672, 640], [610, 740]], [[900, 415], [1130, 430], [1344, 457], [1430, 430], [1550, 407]], SPOTS.park.way, ...waysOf(0).filter((w) => w !== SPOTS.park.way)],
+  [[[430, 420], [240, 418], [0, 418], [-88, 406], [-188, 415]], [[668, 575], [590, 690], [540, 740]], [[820, 545], [935, 660], [1020, 735]], [[690, 335], [672, 270], [600, 215]]].map((l) => l.map(([x, y]) => [EAST + x, y])).concat(waysOf(1)),
+];
+// Con vật ở sở thú: [hình, x, chân y, cao]. Chạm vào thì nghe tên
+const PETS = {
+  world: [['lion', EAST + 262, 352, 82], ['elephant', EAST + 175, 625, 92], ['penguin', EAST + 505, 330, 58], ['monkey', EAST + 395, 262, 58], ['zebra', EAST + 470, 625, 82]],
+  zoo: [['lion', 520, 452, 118], ['penguin', 745, 442, 92], ['giraffe', 226, 425, 195], ['parrot', 1160, 325, 92]],
+};
+function pets(s, bg) {
+  for (const [id, x, y, h] of PETS[bg] || []) {
+    const b = el('button', 'pet', `<img src="img/${id}.webp" style="height:${h}px" alt="">`);
+    b.style.left = x + 'px'; b.style.top = y + 'px'; b.setAttribute('aria-label', WORDS[id]);
+    b.onclick = (e) => { e.stopPropagation(); if (stage.querySelector('.cards.busy')) return; sfx.tap(); b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); speak(NARRATOR, WORDS[id]); };
+    s.append(b);
+  }
+}
 let pos = [...HUB], at = null, crowd = null; // crowd: cư dân đang ở ngoài đường
 const owns = (k) => save.up[k] || [];
 const level = (k) => { const n = save.jobs[k] || 0; return RANK_AT.filter((r) => n >= r).length; };
 
 function townScreen(greet = true) {
-  const s = screen('town'), me = run;
+  const frame = screen('town'), me = run;
+  frame.classList.add('wide'); frame.querySelector('.bg').remove();
+  const s = el('div', 'world', `<img src="img/world.webp" width="${WORLD}" height="${H}" alt="" draggable="false">`); frame.append(s); // mọi thứ trên bản đồ nằm trong s
   let walking = 0;
   const hero = actor(save.hero, 165, ...pos); s.append(hero);
 
+  // Máy quay: cam là toạ độ bản đồ ở mép trái khung. Đi theo bé; vuốt hoặc bấm mũi tên thì nhìn chỗ khác, bé đi tiếp thì quay lại theo bé.
+  // Màn hình dài hơn khung thì bản đồ tràn ra hai bên (side) nên không có viền mờ.
+  let cam = 0, aim = null, drag = null, slid = false;
+  const sideOf = () => { const r = stage.getBoundingClientRect(); return Math.max(0, (innerWidth - r.width) / 2 * W / r.width); };
+  const clamp = (x) => { const side = sideOf(); return Math.max(side, Math.min(WORLD - W - side, x)); };
+  const spot = (e) => { const p = local(e); return [p[0] + cam, p[1]]; };
+  cam = clamp(pos[0] - W / 2);
+  function look() {
+    if (me !== run) return;
+    if (!drag) { const to = clamp(aim ?? pos[0] - W / 2), d = to - cam; cam = Math.abs(d) < 0.5 ? to : cam + d * 0.09; }
+    frame.style.setProperty('--out', -Math.max(0, sideOf() - 40) + 'px'); // nút bấm ra sát mép màn hình
+    s.style.transform = `translate3d(${-cam}px,0,0)`;
+    prev.classList.toggle('gone', cam - clamp(0) < 60); next.classList.toggle('gone', clamp(WORLD) - cam < 60);
+    requestAnimationFrame(look);
+  }
+  frame.onpointerdown = (e) => { slid = false; drag = null; const x = local(e)[0], c0 = cam; frame.onpointermove = (m) => {
+    const d = local(m)[0] - x; if (!drag && Math.abs(d) < 14) return;
+    drag = true; slid = true; cam = clamp(c0 - d); aim = cam; }; };
+  const drop = () => { frame.onpointermove = null; drag = null; };
+  frame.onpointerup = drop; frame.onpointercancel = drop; frame.onpointerleave = drop;
+  frame.addEventListener('click', (e) => { if (slid) { slid = false; e.stopPropagation(); e.preventDefault(); } }, true); // vuốt không phải là chạm
+
   async function walk(path) {
-    const id = ++walking; mood(hero, 'walk');
-    const ok = await travel(hero, pos, path, 0.34, () => id === walking && me === run, true);
+    const id = ++walking; mood(hero, 'walk'); aim = null;
+    let len = 0, p0 = pos; for (const p of path) { len += Math.hypot(p[0] - p0[0], p[1] - p0[1]); p0 = p; }
+    const ok = await travel(hero, pos, path, len > 1100 ? 0.75 : 0.34, () => id === walking && me === run, true); // đường xa thì chạy
     if (ok) { hero.classList.remove('flip'); mood(hero, 'idle'); }
     return ok;
   }
-  const outOf = () => (at ? [...[...SPOTS[at].way].reverse().slice(1), HUB] : []);
+  // Ra khỏi chỗ đang đứng rồi theo đường chính tới gần x (chỉ khi ở xa)
+  function toward(x) {
+    const out = at ? [...[...SPOTS[at].way].reverse().slice(1), HUBS[SPOTS[at].hub]] : [], from = (out.at(-1) || pos)[0];
+    if (Math.abs(x - from) < 700) return out;
+    const lo = Math.min(x, from) + 30, hi = Math.max(x, from) - 30, mid = ROAD.filter((p) => p[0] > lo && p[0] < hi);
+    return [...out, ...(x > from ? mid : mid.reverse())];
+  }
 
   for (const [k, sp] of Object.entries(SPOTS)) {
     const big = owns(k).includes('b_' + k);
@@ -184,9 +239,12 @@ function townScreen(greet = true) {
     b.onclick = async (e) => {
       e.stopPropagation(); sfx.tap(); speak(NARRATOR, PLACES[k].title);
       if (k === 'park') ripple(e);
-      const path = at === k ? [sp.way.at(-1)] : [...outOf(), ...(at ? [] : [HUB]), ...sp.way];
+      if (at !== k) {
+        const hub = HUBS[sp.hub], path = [...toward(hub[0]), hub]; at = null;
+        if (!await walk(path)) return;
+      }
       at = k;
-      if (await walk(path)) placeMenu(k);
+      if (await walk(sp.way)) placeMenu(k);
     };
     const n = Object.keys(save.done[k] || {}).length;
     const sign = el('div', 'sign', `${PLACES[k].title}<i>${PLACES[k].talks.map((_, i) => starSvg(i < n)).join('')}</i>`);
@@ -194,15 +252,17 @@ function townScreen(greet = true) {
     s.append(b, sign);
   }
   function ripple(e) {
-    const p = local(e); if (p[0] < 150 || p[0] > 370 || p[1] < 540 || p[1] > 635) return;
+    const p = spot(e); if (p[0] < 150 || p[0] > 370 || p[1] < 540 || p[1] > 635) return;
     const r = el('div', 'ripple'); r.style.left = p[0] + 'px'; r.style.top = p[1] + 'px'; s.append(r); setTimeout(() => r.remove(), 900); sfx.splash();
   }
 
-  // Cư dân dạo phố: mỗi lần 4 người, ưu tiên người bé chưa trò chuyện hết
+  pets(s, 'world');
+
+  // Cư dân dạo phố: bốn người quanh mỗi quảng trường, người bé chưa trò chuyện hết thì ở phố chính
   if (!crowd) {
     const left = (r) => RESIDENTS[r].talks.length - Object.keys(save.done[r] || {}).length;
-    crowd = shuffle(Object.keys(RESIDENTS)).sort((a, b) => (left(b) > 0) - (left(a) > 0)).slice(0, 4)
-      .map((id, i) => { const lane = LANES[[6, 5, 7, 3][i]]; return { id, pos: [...lane.at(-1)], lane }; }); // bắt đầu ở bốn ngả khác nhau
+    crowd = shuffle(Object.keys(RESIDENTS)).sort((a, b) => (left(b) > 0) - (left(a) > 0))
+      .map((id, i) => { const hub = i < 4 ? 0 : 1, lane = LANES[hub][i % 4]; return { id, hub, pos: [...lane.at(-1)], lane }; }); // bắt đầu ở bốn ngả khác nhau
   }
   for (const c of crowd) {
     const r = RESIDENTS[c.id], a = actor(r.npc, r.kid ? 118 : 142, ...c.pos);
@@ -217,8 +277,8 @@ function townScreen(greet = true) {
       while (go()) {
         const jitter = () => [Math.random() * 36 - 18, Math.random() * 14 - 7];
         const mv = (l) => l.map(([x, y]) => { const j = jitter(); return [x + j[0], y + j[1]]; });
-        const next = LANES[Math.floor(Math.random() * LANES.length)];
-        const path = [...(c.lane ? mv([...c.lane].reverse().slice(1)) : []), ...mv([HUB]), ...mv(next)];
+        const lanes = LANES[c.hub], next = lanes[Math.floor(Math.random() * lanes.length)];
+        const path = [...(c.lane ? mv([...c.lane].reverse().slice(1)) : []), ...mv([HUBS[c.hub]]), ...mv(next)];
         mood(a, 'walk'); c.lane = next;
         if (!await travel(a, c.pos, path, 0.075, go)) break;
         a.classList.remove('flip'); mood(a, 'idle');
@@ -227,21 +287,35 @@ function townScreen(greet = true) {
     })();
     a.onclick = async (e) => {
       e.stopPropagation(); stop = true; sfx.tap(); mood(a, 'jump'); speak(NARRATOR, r.title);
-      const side = pos[0] < c.pos[0] ? -75 : 75, path = [...outOf(), [c.pos[0] + side, c.pos[1] + 4]]; at = null;
-      if (await walk(path)) { c.lane = null; crowd = crowd.filter((x) => x !== c); pos = [...HUB]; talkScreen(c.id); crowd = null; }
+      const side = pos[0] < c.pos[0] ? -75 : 75, path = [...toward(c.pos[0]), [c.pos[0] + side, c.pos[1] + 4]]; at = null;
+      if (await walk(path)) { c.lane = null; talkScreen(c.id); crowd = null; }
     };
   }
 
   // Chạm quảng trường: bé đi tới đó
   s.onclick = (e) => {
-    const [x, y] = local(e), k = Math.hypot((x - HUB[0]) / 150, (y - HUB[1]) / 62);
-    if (k > 1.5) return;
-    const c = Math.max(1, k), path = [...outOf(), [HUB[0] + (x - HUB[0]) / c, HUB[1] + (y - HUB[1]) / c]];
-    at = null; walk(path);
+    const [x, y] = spot(e), hub = HUBS[x < WORLD / 2 ? 0 : 1], k = Math.hypot((x - hub[0]) / 150, (y - hub[1]) / 62);
+    let to = null;
+    if (k <= 1.5) { const c = Math.max(1, k); to = [hub[0] + (x - hub[0]) / c, hub[1] + (y - hub[1]) / c]; }
+    else if (x > 900 && x < EAST + 430 && y > 370 && y < 500) { // chạm mặt đường chính
+      const i = ROAD.findIndex((p) => p[0] > x), a = ROAD[i - 1], b = ROAD[i]; to = [x, a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])];
+    }
+    if (!to) return;
+    const path = [...toward(to[0]), to]; at = null; walk(path);
   };
 
-  s.append(wallet(), roundBtn(SVG.book, 'right:24px;top:24px', stickerBook, 'Stickers'),
+  // Mũi tên nhìn sang phần khác của bản đồ
+  const pan = (side, label, pics, d) => {
+    const b = el('button', 'pan ' + side, `<span>${pics.map((p) => `<img src="img/${p}.webp" alt="">`).join('')}</span>${line(d > 0 ? '<path d="M4 12h15M13 6l6 6-6 6"/>' : '<path d="M20 12H5M11 6l-6 6 6 6"/>', '#5b4636', 3)}`);
+    b.setAttribute('aria-label', label); b.onclick = (e) => { e.stopPropagation(); sfx.tap(); aim = clamp((aim ?? cam) + d); };
+    frame.append(b); return b;
+  };
+  const prev = pan('left', 'Look left', ['cake'], -1150), next = pan('right', 'Look right', ['giraffe', 'pizza'], 1150);
+  if (!save.done.zoo && !save.done.restaurant) next.append(el('i', 'dot'));
+
+  frame.append(wallet(), roundBtn(SVG.book, 'right:24px;top:24px', stickerBook, 'Stickers'),
     roundBtn(`<img src="img/${save.hero === 'boy' ? 'girl' : 'boy'}.webp" style="height:60px" alt="">`, 'left:24px;bottom:24px', () => { pos = [...HUB]; at = null; startScreen(); }, 'Change hero'), gearBtn());
+  look();
   if (greet) wait(500).then(() => { if (me === run && !walking) speak(NARRATOR, GUIDE); });
 }
 // Đi lần lượt qua các điểm; p là toạ độ hiện tại (được cập nhật tại chỗ). Trả về false nếu bị dừng giữa chừng.
@@ -271,12 +345,15 @@ const DECO = { // [x, chân y, cao]
   oven: [585, 520, 185], bigcake: [735, 520, 175], b_table: [165, 545, 130],
   cart: [160, 556, 165], fridge: [560, 505, 215], flowers: [750, 520, 165],
   swing: [575, 505, 190], fountain: [765, 505, 170], balloon: [600, 275, 215],
+  birdhouse: [650, 462, 165], treehouse: [140, 500, 275], train: [640, 545, 130],
+  pizzaoven: [545, 555, 190], icecart: [712, 555, 200], partytable: [858, 545, 160],
   globe: [520, 525, 135], piano: [700, 522, 170], fishtank: [165, 462, 105],
   scale: [525, 522, 160], teddy: [655, 522, 145], plant: [785, 522, 175],
 };
 const spans = (t) => t.split(' ').map((w) => `<span>${w}</span>`).join(' ');
 function scene(bg, heroImg, key) {
   const s = screen(bg), me = run, heroV = HEROES[save.hero].voice;
+  pets(s, bg);
   for (const id of owns(key)) {
     const d = DECO[id === 'table' ? 'b_table' : id]; if (!d) continue;
     const m = el('img', 'deco'); m.src = `img/${id}.webp`; m.style.cssText = `left:${d[0]}px;top:${d[1]}px;height:${d[2]}px`; s.append(m);

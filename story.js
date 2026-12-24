@@ -256,6 +256,120 @@ const PLACES = {
       } },
     ],
   },
+
+  zoo: {
+    title: 'Zoo', vi: 'Sở thú', npc: 'keeper', voice: 'af_alloy', bye: 'Goodbye! The animals like you!', byeVi: 'Tạm biệt! Các con vật thích cháu lắm!',
+    talks: [
+      { word: 'lion', nodes: {
+        start: { npc: 'Welcome to the zoo! What do you want to see?', vi: 'Chào mừng đến sở thú! Cháu muốn xem con gì?', ask: [
+          { say: 'I want to see the lion.', vi: 'Cháu muốn xem sư tử.', icon: 'lion', to: 'lion' },
+          { say: 'I want to see the elephant.', vi: 'Cháu muốn xem con voi.', icon: 'elephant', to: 'elephant' },
+          { say: 'I want to see the giraffe.', vi: 'Cháu muốn xem hươu cao cổ.', icon: 'giraffe', to: 'giraffe' } ] },
+        lion: { npc: 'Here is the lion! What can a lion do?', vi: 'Sư tử đây! Sư tử biết làm gì?', count: ['lion', 1], ask: [
+          { say: 'It can run fast.', vi: 'Nó chạy nhanh được.', icon: 'lion', to: 'lionok' },
+          { say: 'It can fly.', vi: 'Nó bay được.', icon: 'parrot', wrong: 'No, a lion can not fly! Try again.', wvi: 'Không, sư tử không biết bay! Thử lại nhé.' } ] },
+        lionok: { npc: 'Yes! This lion sticker is for you!', vi: 'Đúng rồi! Tặng cháu hình dán sư tử!', give: 'lion', ask: [ BYE ] },
+        elephant: { npc: 'Here is the elephant! Is it big or small?', vi: 'Con voi đây! Nó to hay nhỏ?', count: ['elephant', 1], ask: [
+          { say: 'It is very big!', vi: 'Nó to lắm!', icon: 'elephant', to: 'elephantok' },
+          { say: 'It is very small!', vi: 'Nó nhỏ lắm!', icon: 'egg', wrong: 'Look again! It is very big.', wvi: 'Nhìn lại nhé! Nó to lắm.' } ] },
+        elephantok: { npc: 'Yes! This elephant sticker is for you!', vi: 'Đúng rồi! Tặng cháu hình dán con voi!', give: 'elephant', ask: [ BYE ] },
+        giraffe: { npc: 'Here is the giraffe! Look at its neck!', vi: 'Hươu cao cổ đây! Nhìn cổ nó kìa!', count: ['giraffe', 1], ask: [
+          { say: 'It has a long neck.', vi: 'Nó có cái cổ dài.', icon: 'giraffe', to: 'giraffeok' },
+          { say: 'It has a short neck.', vi: 'Nó có cái cổ ngắn.', icon: 'penguin', wrong: 'Not short! Look again.', wvi: 'Không ngắn đâu! Nhìn lại nhé.' } ] },
+        giraffeok: { npc: 'Yes! This giraffe sticker is for you!', vi: 'Đúng rồi! Tặng cháu hình dán hươu cao cổ!', give: 'giraffe', ask: [ BYE ] },
+      } },
+      { word: 'monkey', nodes: {
+        start: { npc: 'Hello! The monkey is hungry. What does it eat?', vi: 'Xin chào! Con khỉ đói rồi. Nó ăn gì nhỉ?', count: ['monkey', 1], ask: [
+          { say: 'It eats bananas.', vi: 'Nó ăn chuối.', icon: 'banana', to: 'monkey' },
+          { say: 'It eats books.', vi: 'Nó ăn sách.', icon: 'book', wrong: 'Ha ha! Not books! Try again.', wvi: 'Ha ha! Không phải sách! Thử lại nhé.' } ] },
+        monkey: { npc: 'Yes! The monkey is happy! The penguin is hungry, too.', vi: 'Đúng rồi! Con khỉ vui lắm! Chim cánh cụt cũng đói.', give: 'monkey', ask: [
+          { say: 'The penguin eats fish.', vi: 'Chim cánh cụt ăn cá.', icon: 'fish', to: 'penguin' },
+          { say: 'The penguin eats cake.', vi: 'Chim cánh cụt ăn bánh kem.', icon: 'cake', wrong: 'No cake for penguins! Try again.', wvi: 'Chim cánh cụt không ăn bánh kem! Thử lại nhé.' } ] },
+        penguin: { npc: 'Well done! Penguins love fish!', vi: 'Giỏi lắm! Chim cánh cụt rất thích cá!', give: 'penguin', ask: [
+          { say: 'Can I see the tiger?', vi: 'Cháu xem con hổ được không ạ?', icon: 'tiger', to: 'tiger' },
+          { say: 'Can I see the crocodile?', vi: 'Cháu xem cá sấu được không ạ?', icon: 'crocodile', to: 'crocodile' } ] },
+        tiger: { npc: 'Yes, you can! The tiger is orange and black.', vi: 'Được chứ! Con hổ màu cam và đen.', give: 'tiger', ask: [
+          { ...BYE, say: 'Wow! It is strong! Goodbye!', vi: 'Oa! Nó khỏe quá! Tạm biệt!' } ] },
+        crocodile: { npc: 'Yes, you can! Look at its big teeth!', vi: 'Được chứ! Nhìn răng to của nó kìa!', give: 'crocodile', ask: [
+          { ...BYE, say: 'Wow! I will not touch it! Goodbye!', vi: 'Oa! Cháu sẽ không chạm vào nó! Tạm biệt!' } ] },
+      } },
+      { word: 'zebra', nodes: {
+        start: { npc: "Let's play! It is black and white. What is it?", vi: 'Mình chơi đố nhé! Nó màu đen và trắng. Con gì đây?', ask: [
+          { say: "It's a zebra.", vi: 'Đó là ngựa vằn.', icon: 'zebra', to: 'zebra' },
+          { say: "It's a lion.", vi: 'Đó là sư tử.', icon: 'lion', wrong: 'A lion is yellow! Try again.', wvi: 'Sư tử màu vàng! Thử lại nhé.' },
+          { say: "It's a monkey.", vi: 'Đó là con khỉ.', icon: 'monkey', wrong: 'A monkey is brown! Try again.', wvi: 'Con khỉ màu nâu! Thử lại nhé.' } ] },
+        zebra: { npc: 'Yes, a zebra! Next, it is green and it can fly.', vi: 'Đúng, ngựa vằn! Tiếp nhé, nó màu xanh lá và biết bay.', give: 'zebra', ask: [
+          { say: "It's a parrot.", vi: 'Đó là con vẹt.', icon: 'parrot', to: 'parrot' },
+          { say: "It's a crocodile.", vi: 'Đó là cá sấu.', icon: 'crocodile', wrong: 'A crocodile can not fly! Try again.', wvi: 'Cá sấu không biết bay! Thử lại nhé.' } ] },
+        parrot: { npc: 'Yes, a parrot! Now, it is long and it has no legs.', vi: 'Đúng, con vẹt! Bây giờ, nó dài và không có chân.', give: 'parrot', ask: [
+          { say: "It's a snake.", vi: 'Đó là con rắn.', icon: 'snake', to: 'snake' },
+          { say: "It's a giraffe.", vi: 'Đó là hươu cao cổ.', icon: 'giraffe', wrong: 'A giraffe has four legs! Try again.', wvi: 'Hươu cao cổ có bốn chân! Thử lại nhé.' } ] },
+        snake: { npc: 'Excellent! You know all the animals!', vi: 'Xuất sắc! Cháu biết hết các con vật!', give: 'snake', ask: [
+          { ...BYE, say: 'I love animals! Goodbye!', vi: 'Cháu yêu động vật! Tạm biệt!' } ] },
+      } },
+    ],
+  },
+
+  restaurant: {
+    title: 'Restaurant', vi: 'Nhà hàng', npc: 'waiter', voice: 'am_puck', bye: 'Thank you! Please come again!', byeVi: 'Cảm ơn cháu! Lại đến nhé!',
+    talks: [
+      { word: 'pizza', nodes: {
+        start: { npc: 'Welcome to my restaurant! How many people?', vi: 'Chào mừng đến nhà hàng! Có mấy người?', ask: [
+          { say: 'A table for two, please.', vi: 'Cho cháu bàn hai người ạ.', icon: 'n2', to: 'menu' },
+          { say: 'A table for four, please.', vi: 'Cho cháu bàn bốn người ạ.', icon: 'n4', to: 'menu' } ] },
+        menu: { npc: 'Sit down, please! What would you like to eat?', vi: 'Mời cháu ngồi! Cháu muốn ăn gì?', ask: [
+          { say: 'I would like pizza, please.', vi: 'Cho cháu pizza ạ.', icon: 'pizza', to: 'pizza' },
+          { say: 'I would like noodles, please.', vi: 'Cho cháu mì ạ.', icon: 'noodles', to: 'noodles' },
+          { say: 'I would like chicken, please.', vi: 'Cho cháu thịt gà ạ.', icon: 'chicken', to: 'chicken' } ] },
+        pizza: { npc: 'Here is your pizza! Be careful, it is hot!', vi: 'Pizza của cháu đây! Cẩn thận, nóng đấy!', give: 'pizza', ask: [
+          { say: 'It is yummy!', vi: 'Ngon quá!', icon: 'happy', to: 'drink' },
+          { say: 'Thank you! I love pizza.', vi: 'Cảm ơn chú! Cháu rất thích pizza.', icon: 'pizza', to: 'drink' } ] },
+        noodles: { npc: 'Here are your noodles! Can you use chopsticks?', vi: 'Mì của cháu đây! Cháu biết dùng đũa không?', give: 'noodles', ask: [
+          { say: 'Yes, I can!', vi: 'Dạ biết ạ!', icon: 'yes', to: 'drink' },
+          { say: "No, I can't. A spoon, please.", vi: 'Dạ không ạ. Cho cháu cái thìa.', icon: 'no', to: 'drink' } ] },
+        chicken: { npc: 'Here is your chicken! Is it good?', vi: 'Thịt gà của cháu đây! Có ngon không?', give: 'chicken', ask: [
+          { say: 'Yes! It is very good.', vi: 'Dạ! Ngon lắm ạ.', icon: 'happy', to: 'drink' } ] },
+        drink: { npc: 'What would you like to drink?', vi: 'Cháu muốn uống gì?', ask: [
+          { say: 'Water, please.', vi: 'Cho cháu nước lọc ạ.', icon: 'water', to: 'water' },
+          { say: 'Orange juice, please.', vi: 'Cho cháu nước cam ạ.', icon: 'juice', to: 'juice' } ] },
+        water: { npc: 'Here is a glass of water.', vi: 'Ly nước của cháu đây.', give: 'water', ask: [ BYE ] },
+        juice: { npc: 'Here is your orange juice.', vi: 'Nước cam của cháu đây.', give: 'juice', ask: [ BYE ] },
+      } },
+      { word: 'soup', nodes: {
+        start: { npc: 'Hello! We have soup and salad today. Do you like soup?', vi: 'Xin chào! Hôm nay có súp và rau trộn. Cháu thích súp không?', ask: [
+          { say: 'Yes, I do. I like soup.', vi: 'Dạ có. Cháu thích súp.', icon: 'soup', to: 'soup' },
+          { say: "No, I don't. I like salad.", vi: 'Dạ không. Cháu thích rau trộn.', icon: 'salad', to: 'salad' } ] },
+        soup: { npc: 'Here is your soup! Is it hot or cold?', vi: 'Súp của cháu đây! Nó nóng hay lạnh?', give: 'soup', ask: [
+          { say: 'The soup is hot!', vi: 'Súp nóng ạ!', icon: 'c#e8935a', to: 'more' },
+          { say: 'The soup is cold!', vi: 'Súp lạnh ạ!', icon: 'c#6f9fc8', wrong: 'Be careful! The soup is very hot.', wvi: 'Cẩn thận! Súp nóng lắm.' } ] },
+        salad: { npc: 'Here is your salad! What color is it?', vi: 'Rau trộn của cháu đây! Nó màu gì?', give: 'salad', ask: [
+          { say: 'It is green and red.', vi: 'Nó màu xanh lá và đỏ.', icon: 'c#86a873', to: 'more' },
+          { say: 'It is blue and black.', vi: 'Nó màu xanh dương và đen.', icon: 'c#6f9fc8', wrong: 'Look at the salad again!', wvi: 'Nhìn đĩa rau lại nhé!' } ] },
+        more: { npc: 'Good! Do you want some rice, too?', vi: 'Tốt lắm! Cháu ăn thêm cơm không?', ask: [
+          { say: 'Yes, please! I am hungry.', vi: 'Dạ có! Cháu đói ạ.', icon: 'rice', to: 'rice' },
+          { say: 'No, thank you. I am full.', vi: 'Dạ không, cảm ơn chú. Cháu no rồi.', icon: 'no', to: 'full' } ] },
+        rice: { npc: 'Here is your rice! You eat well!', vi: 'Cơm của cháu đây! Cháu ăn ngoan quá!', give: 'rice', ask: [
+          { say: 'Thank you! It was yummy!', vi: 'Cảm ơn chú! Ngon lắm ạ!', icon: 'happy', to: 'end' } ] },
+        full: { npc: 'OK! Did you wash your hands?', vi: 'Được rồi! Cháu rửa tay chưa?', ask: [
+          { say: 'Yes, I did! Goodbye!', vi: 'Dạ rồi ạ! Tạm biệt!', icon: 'hand', to: 'end' } ] },
+      } },
+      { word: 'icecream', nodes: {
+        start: { npc: 'Happy birthday! How old are you today?', vi: 'Chúc mừng sinh nhật! Hôm nay cháu mấy tuổi?', ask: [
+          { say: 'I am six today.', vi: 'Hôm nay cháu sáu tuổi.', icon: 'n6', to: 'ice' },
+          { say: 'I am seven today.', vi: 'Hôm nay cháu bảy tuổi.', icon: 'n7', to: 'ice' },
+          { say: 'I am eight today.', vi: 'Hôm nay cháu tám tuổi.', icon: 'n8', to: 'ice' } ] },
+        ice: { npc: 'How nice! What ice cream do you like?', vi: 'Thích quá! Cháu thích kem gì?', ask: [
+          { say: 'I like chocolate ice cream.', vi: 'Cháu thích kem sô-cô-la.', icon: 'c#7a4f35', to: 'eat' },
+          { say: 'I like milk ice cream.', vi: 'Cháu thích kem sữa.', icon: 'milk', to: 'eat' } ] },
+        eat: { npc: 'Here is your ice cream! It is cold and sweet.', vi: 'Kem của cháu đây! Nó lạnh và ngọt.', give: 'icecream', ask: [
+          { say: 'Yummy! How much is it?', vi: 'Ngon quá! Bao nhiêu tiền ạ?', icon: 'coin', to: 'pay' } ] },
+        pay: { npc: 'It is five coins, please.', vi: 'Năm đồng xu cháu nhé.', count: ['coin', 5], ask: [
+          { say: 'Here are five coins.', vi: 'Năm đồng xu đây ạ.', icon: 'n5', to: 'paid' },
+          { say: 'Here are three coins.', vi: 'Ba đồng xu đây ạ.', icon: 'n3', wrong: "Let's count! One, two, three, four, five.", wvi: 'Mình cùng đếm nhé! Một, hai, ba, bốn, năm.' } ] },
+        paid: { npc: 'Thank you! Have a happy birthday!', vi: 'Cảm ơn cháu! Sinh nhật vui vẻ nhé!', ask: [ BYE ] },
+      } },
+    ],
+  },
 };
 
 // Tên đọc khi chạm vào đồ vật trong sổ sticker
@@ -264,12 +378,18 @@ const WORDS = {
   banana: 'banana', orange: 'orange', egg: 'egg', fish: 'fish', carrot: 'carrot', ball: 'ball',
   kite: 'kite', bike: 'bike', book: 'book', pencil: 'pencil', ruler: 'ruler', crayons: 'crayons',
   tooth: 'tooth', bandage: 'bandage', puppy: 'dog',
+  lion: 'lion', elephant: 'elephant', giraffe: 'giraffe', monkey: 'monkey', penguin: 'penguin', tiger: 'tiger', crocodile: 'crocodile',
+  zebra: 'zebra', parrot: 'parrot', snake: 'snake', pizza: 'pizza', noodles: 'noodles', chicken: 'chicken', water: 'water', soup: 'soup',
+  salad: 'salad', rice: 'rice', icecream: 'ice cream',
 };
 const WORDS_VI = {
   cake: 'bánh kem', bread: 'bánh mì', cookie: 'bánh quy', milk: 'sữa', juice: 'nước cam', apple: 'quả táo',
   banana: 'quả chuối', orange: 'quả cam', egg: 'quả trứng', fish: 'con cá', carrot: 'cà rốt', ball: 'quả bóng',
   kite: 'con diều', bike: 'xe đạp', book: 'quyển sách', pencil: 'bút chì', ruler: 'cây thước', crayons: 'bút màu',
   tooth: 'cái răng', bandage: 'băng cá nhân', puppy: 'con chó',
+  lion: 'sư tử', elephant: 'con voi', giraffe: 'hươu cao cổ', monkey: 'con khỉ', penguin: 'cánh cụt', tiger: 'con hổ', crocodile: 'cá sấu',
+  zebra: 'ngựa vằn', parrot: 'con vẹt', snake: 'con rắn', pizza: 'bánh pizza', noodles: 'mì', chicken: 'thịt gà', water: 'nước lọc', soup: 'súp',
+  salad: 'rau trộn', rice: 'cơm', icecream: 'kem',
 };
 
 const HEROES = {

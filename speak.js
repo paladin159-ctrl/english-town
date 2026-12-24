@@ -93,7 +93,7 @@ async function repeatAfterMe(S, text) {
       w.classList.add('fix');
       for (let n = twice.includes(i) ? 2 : 1; n > 0; n--) {
         for (const x of wordsOf(w.textContent)) { await speak(COACH, x); if (!go()) { w.classList.remove('fix'); return false; } }
-        await wait(n > 1 ? 450 : 600); if (!go()) { w.classList.remove('fix'); return false; }
+        await wait(400); if (!go()) { w.classList.remove('fix'); return false; }
       }
       w.classList.remove('fix');
     }

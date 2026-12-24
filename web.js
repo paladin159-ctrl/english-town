@@ -2,9 +2,10 @@
 /* Lớp vỏ cho bản web: làm thay phần app Android (window.Android) để game dùng chung một bộ mã.
    Nạp TRƯỚC story.js / game.js. `save`, `audioCtx` là của game.js, chỉ dùng khi game đã chạy. */
 (() => {
-  const VERSION = '1.0.6';
+  const VERSION = '1.0.7';
   const tell = (fn, o) => window[fn] && window[fn](o);
-  const touch = matchMedia('(pointer: coarse)').matches;
+  const touch = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad/.test(navigator.userAgent);
+  const turner = window.screen.orientation; // giữ lại ngay: game.js có hàm screen() che mất window.screen
   const standalone = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
@@ -180,6 +181,18 @@
     async install() { const p = prompt; prompt = null; if (p) p.prompt(); },
   };
 
+  // ---------- Toàn màn hình ----------
+  // Trình duyệt chỉ cho mở toàn màn hình khi có người chạm, nên làm ở lần chạm đầu tiên và xoay ngang luôn (nếu máy cho).
+  // iPhone không hỗ trợ: phải mở từ biểu tượng ngoài màn hình chính. Máy tính bấm Esc thì thôi, không mở lại.
+  const root = document.documentElement, full = root.requestFullscreen || root.webkitRequestFullscreen;
+  const isFull = () => document.fullscreenElement || document.webkitFullscreenElement;
+  let went = false;
+  document.addEventListener('click', (e) => {
+    if (!full || standalone || isFull() || (went && !touch) || e.target.closest('.settings')) return; // bảng phụ huynh còn mở file, chia sẻ
+    setTimeout(async () => { // để nút của game chạy trước, không tranh mất lượt chạm
+      try { await full.call(root, { navigationUI: 'hide' }); went = true; await turner.lock('landscape'); } catch { /* máy không cho: chơi tiếp như thường */ }
+    }, 0);
+  }, true);
   // ---------- Điện thoại cầm dọc ----------
   const css = document.createElement('style');
   css.textContent = `#turn { display: none; position: fixed; inset: 0; z-index: 99; background: #dfe4b8; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 24px; text-align: center; font-size: 24px; }
@@ -187,8 +200,9 @@
     @media (orientation: portrait) and (max-width: 600px) { #turn:not(.no) { display: flex; } }`;
   document.head.append(css);
   const t = document.createElement('div'); t.id = 'turn';
-  t.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#5b4636" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="11" width="19" height="10" rx="2.200"/><path d="M6 7.500a7 7 0 0110-2.500M16.500 2v3.500H13"/></svg><div>Xoay ngang máy để chơi nhé!</div><button>Cứ chơi thế này</button>';
+  t.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#5b4636" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="11" width="19" height="10" rx="2.200"/><path d="M6 7.500a7 7 0 0110-2.500M16.500 2v3.500H13"/></svg><div>' + (full && touch ? 'Chạm vào đây hoặc xoay ngang máy để chơi nhé!' : 'Xoay ngang máy để chơi nhé!') + '</div><button>Cứ chơi thế này</button>';
   t.querySelector('button').onclick = () => t.classList.add('no');
   document.body.append(t);
-  addEventListener('orientationchange', () => setTimeout(() => dispatchEvent(new Event('resize')), 350)); // Safari báo kích thước trễ
+  // Vừa xoay hoặc vừa vào toàn màn hình thì kích thước báo trễ: canh lại khung vài lần
+  for (const [who, name] of [[window, 'orientationchange'], [document, 'fullscreenchange'], [turner, 'change']]) if (who) who.addEventListener(name, () => { for (const ms of [100, 400, 1000]) setTimeout(() => dispatchEvent(new Event('resize')), ms); });
 })();

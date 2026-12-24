@@ -208,20 +208,14 @@ img { display: block; pointer-events: none; -webkit-user-drag: none; }
 .en span.said { color: #5f8a4a; }
 .en span.fix { color: var(--coral); text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
 
-/* Bản đồ rộng cuộn ngang và các con vật */
-.world { position: absolute; left: 0; top: 0; width: 3632px; height: 756px; will-change: transform; }
+/* Bản đồ lớn kéo mọi hướng, và các con vật */
+.world { position: absolute; left: 0; top: 0; width: 1344px; height: 1322px; transform-origin: 0 0; will-change: transform; }
 .world > img:first-child { display: block; }
 .wide { touch-action: none; }
-.wide > :not(.world) { margin-left: var(--out); margin-right: var(--out); }
-.pan { position: absolute; z-index: 28; top: 292px; border-radius: 30px; padding: 10px 12px 6px; background: var(--paper); box-shadow: 0 6px 0 var(--line); display: grid; justify-items: center; transition: transform .1s, opacity .25s; }
-.pan:active { transform: translateY(4px) scale(.97); }
-.pan.right { right: 12px; }
-.pan.left { left: 12px; }
-.pan.gone { opacity: 0; pointer-events: none; }
-.pan span { display: flex; gap: 6px; align-items: flex-end; }
-.pan img { height: 44px; }
-.pan svg { width: 40px; height: 36px; }
-.pan .dot { position: absolute; left: -7px; top: -7px; width: 24px; height: 24px; border-radius: 50%; background: var(--coral); border: 4px solid var(--paper); }
+.wide > :not(.world) { margin: var(--oy) var(--ox); }
+.world .sign { transition: transform .3s; }
+.world.far .sign { transform: translate(-50%, 0) scale(1.35); }
+.round.on { background: var(--mustard); }
 .pet { position: absolute; z-index: 3; transform: translate(-50%, -100%); padding: 0; }
 .pet img { display: block; transform-origin: 50% 100%; animation: breathe 3s ease-in-out infinite; }
 .pet.hop img { animation: jump .7s; }

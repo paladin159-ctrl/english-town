@@ -2,7 +2,7 @@
 /* Lớp vỏ cho bản web: làm thay phần app Android (window.Android) để game dùng chung một bộ mã.
    Nạp TRƯỚC story.js / game.js. `save`, `audioCtx` là của game.js, chỉ dùng khi game đã chạy. */
 (() => {
-  const VERSION = '1.0.8';
+  const VERSION = '1.0.9';
   const tell = (fn, o) => window[fn] && window[fn](o);
   const touch = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad/.test(navigator.userAgent);
   const turner = window.screen.orientation; // giữ lại ngay: game.js có hàm screen() che mất window.screen

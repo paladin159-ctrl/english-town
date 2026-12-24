@@ -1,8 +1,9 @@
 # English Town
 
-Game Android và web giúp bé lớp 1-2 học tiếng Anh qua hội thoại. Bé chọn Ben hoặc Anna, đi trong thành phố và trò chuyện với các nhân vật ở tiệm bánh, công viên, trường học, siêu thị và phòng khám.
+Game Android và web giúp bé lớp 1-2 học tiếng Anh qua hội thoại. Bé chọn Ben hoặc Anna, đi trong thành phố và trò chuyện với các nhân vật ở tiệm bánh, công viên, trường học, siêu thị, phòng khám, sở thú và nhà hàng.
 
-- Bé làm việc ở 5 nơi, phục vụ khách bằng tiếng Anh, kiếm xu, lên cấp nghề và nâng cấp công trình.
+- Bé làm việc ở 7 nơi, phục vụ khách bằng tiếng Anh, kiếm xu, lên cấp nghề và nâng cấp công trình.
+- Bản đồ rộng cuộn ngang (vuốt hoặc bấm mũi tên), còn bốn lô đất trống để xây thêm.
 - 8 cư dân đi trên đường để trò chuyện. Tiến trình lưu được ra file để chuyển sang máy khác.
 - Bé nói lại câu đã chọn. Chế độ Dễ (mặc định): bé nói theo thành tiếng là qua, từ nghe đúng được tô xanh. Chế độ Kỹ: đọc lại cả câu chậm từng từ, tới khi bé nói đúng cả câu. Phụ huynh có thể tắt phần này.
 - Mọi câu đều có chữ và giọng đọc, có thể bật hoặc tắt nghĩa tiếng Việt.

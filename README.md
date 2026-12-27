@@ -12,6 +12,8 @@ Game Android và web giúp bé lớp 1-2 học tiếng Anh qua hội thoại. B�
 
 **Chơi trên web** (iPhone, iPad, máy tính): https://paladin159-ctrl.github.io/english-town/ . Mở bằng Safari hoặc Chrome, thêm vào màn hình chính rồi chơi. Mở một lần có mạng, sau đó chơi được khi mất mạng. Phần nghe bé nói tuỳ trình duyệt; máy không nhận được giọng thì mức Dễ chỉ đo xem bé có nói thành tiếng, âm thanh không rời khỏi máy.
 
+**App Android có 3 game:** mở app là màn chọn game, gồm English Town, [Word Tank](https://github.com/paladin159-ctrl/word-tank) và [Tank Talk](https://github.com/paladin159-ctrl/tank-talk). Một lần cập nhật là có bản mới của cả ba.
+
 **Cài đặt trên Android:** tải [EnglishTown.apk](https://github.com/paladin159-ctrl/english-town/releases/latest/download/EnglishTown.apk) (Android 8.0 trở lên). Các bản sau cập nhật ngay trong app: giữ nút bánh răng ở góc dưới bên phải.
 
 Giọng đọc tạo bằng [Kokoro TTS](https://github.com/hexgrad/kokoro) (Apache 2.0). Hình vẽ tạo bằng Gemini và ChatGPT.

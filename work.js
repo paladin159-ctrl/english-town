@@ -236,6 +236,7 @@ function allLines() {
   for (const w of Object.values(WORDS)) add(NARRATOR, w);
   for (const h of Object.values(HEROES)) add(h.voice, h.hello);
   for (const p of [...PRAISE, ...SHIFT, ...REPEAT, GUIDE]) add(NARRATOR, p);
+  lessonLines(add, heroes);
   return [...out].map(([file, l]) => ({ file, ...l }));
 }
-if (typeof module !== 'undefined') module.exports = { PLACES, RESIDENTS, JOBS, GOODS, allLines };
+if (typeof module !== 'undefined') module.exports = { PLACES, RESIDENTS, JOBS, GOODS, allLines, LS, LW };

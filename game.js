@@ -10,9 +10,11 @@ function cleanSave(o) {
   o = o && typeof o === 'object' ? o : {};
   const num = (v) => Math.min(999999, Math.max(0, Math.floor(Number(v)) || 0));
   const map = (m, keys, f) => Object.fromEntries(keys.filter((k) => m && Object.hasOwn(m, k)).map((k) => [k, f(m[k], k)]));
+  const known = new Set(Object.keys(LESSONS).flatMap((g) => LITEMS(g).map((x) => g + ':' + x)));
   const talkers = [...Object.keys(PLACES), ...Object.keys(RESIDENTS)], jobs = Object.keys(JOBS);
   return {
     hero: Object.hasOwn(HEROES, o.hero) ? o.hero : null, stars: num(o.stars), coins: num(o.coins), vi: o.vi !== false, say: ['easy', 'strict', 'off'].includes(o.say) ? o.say : o.say === false ? 'off' : 'easy',
+    cls: map(o.cls, Object.keys(LESSONS), num), best: Math.min(10, num(o.best)), miss: (Array.isArray(o.miss) ? o.miss : []).filter((x) => known.has(x)).slice(0, 60), // Lớp học: số lượt đã xong, điểm thi cao nhất, câu cần hỏi lại
     next: map(o.next, talkers, num), items: map(o.items, Object.keys(WORDS), num), jobs: map(o.jobs, jobs, num),
     done: map(o.done, talkers, (d, k) => map(d, (PLACES[k] || RESIDENTS[k]).talks.map((_, i) => String(i)), () => 1)),
     up: map(o.up, jobs, (a, k) => JOBS[k].ups.map((u) => u[0]).filter((id) => Array.isArray(a) && a.includes(id))),
@@ -147,7 +149,7 @@ function startScreen() {
     };
     s.append(b);
   });
-  s.append(gearBtn());
+  s.append(...gamesBtn('left:24px;top:24px'), gearBtn());
 }
 
 // ---------- Thành phố ----------
@@ -312,7 +314,7 @@ function townScreen(greet = true) {
   function overview(on) { all = on; s.classList.toggle('far', on); map.classList.toggle('on', on); }
 
   frame.append(wallet(), roundBtn(SVG.book, 'right:24px;top:24px', stickerBook, 'Stickers'), map,
-    roundBtn(`<img src="img/${save.hero === 'boy' ? 'girl' : 'boy'}.webp" style="height:60px" alt="">`, 'left:24px;bottom:24px', () => { pos = [...HUB]; startScreen(); }, 'Change hero'), gearBtn());
+    roundBtn(`<img src="img/${save.hero === 'boy' ? 'girl' : 'boy'}.webp" style="height:60px" alt="">`, 'left:24px;bottom:24px', () => { pos = [...HUB]; startScreen(); }, 'Change hero'), ...gamesBtn('left:24px;top:116px'), gearBtn());
   look(true);
   if (greet) wait(500).then(() => { if (me === run && !walking) speak(NARRATOR, GUIDE); });
 }// Đi lần lượt qua các điểm; p là toạ độ hiện tại (được cập nhật tại chỗ). Trả về false nếu bị dừng giữa chừng.
@@ -426,6 +428,7 @@ function placeMenu(k) {
     c.setAttribute('role', 'button'); c.onclick = () => { sfx.tap(); fn(); }; S.cards.append(c);
   };
   card(p.npc, 'Talk', 'Trò chuyện', () => talkScreen(k));
+  if (k === 'school') card('book', 'Lessons', 'Lớp học, ôn thi', classScreen, !Object.keys(save.cls).length);
   card(`${save.hero}_${j.outfit}`, 'Work', 'Làm việc, kiếm xu', () => workScreen(k));
   card(todo ? todo[0] : 'b_' + k, 'Upgrade', todo ? 'Nâng cấp' : 'Đã đủ', () => upgradeShop(k), todo && save.coins >= UP_COST[j.ups.indexOf(todo)]);
 }
@@ -617,6 +620,8 @@ function gearBtn() {
   b.onclick = (e) => e.stopPropagation();
   return b;
 }
+// Về danh sách trò chơi; bản web không có nút này
+const gamesBtn = (css) => (native && native.menu ? [roundBtn('<svg viewBox="0 0 24 24" fill="#5b4636"><rect x="3.500" y="3.500" width="7.500" height="7.500" rx="2.200"/><rect x="13" y="3.500" width="7.500" height="7.500" rx="2.200"/><rect x="3.500" y="13" width="7.500" height="7.500" rx="2.200"/><rect x="13" y="13" width="7.500" height="7.500" rx="2.200"/></svg>', css, () => native.menu(), 'All games')] : []);
 let drawUpdate = () => {};
 function settings() {
   hush();

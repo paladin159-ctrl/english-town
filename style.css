@@ -219,3 +219,91 @@ img { display: block; pointer-events: none; -webkit-user-drag: none; }
 .pet { position: absolute; z-index: 3; transform: translate(-50%, -100%); padding: 0; }
 .pet img { display: block; transform-origin: 50% 100%; animation: breathe 3s ease-in-out infinite; }
 .pet.hop img { animation: jump .7s; }
+
+/* Lớp học */
+.board { position: absolute; z-index: 19; left: 40px; top: 112px; width: 1070px; height: 624px; background: var(--paper); border-radius: 40px; box-shadow: 0 8px 0 var(--line); padding: 20px 28px; display: flex; flex-direction: column; align-items: center; animation: fade .25s; }
+.lhead { display: flex; align-items: center; gap: 18px; align-self: flex-start; min-height: 64px; }
+.lhead b { display: block; font-size: 32px; font-weight: 800; line-height: 1.15; }
+.lhead span { font-size: 20px; color: var(--soft); font-weight: 600; }
+.lp { width: 210px; height: 190px; display: grid; place-items: center; position: relative; }
+.lp img { max-width: 100%; max-height: 190px; }
+.lp.two { width: 330px; display: flex; justify-content: center; align-items: flex-end; gap: 6px; }
+.lp.two img { max-width: 162px; }
+.lp.at { width: 300px; }
+.lp.at img:first-child { width: 300px; max-height: none; height: 190px; object-fit: fill; }
+.lp.at img:last-child { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); max-height: 145px; }
+.lp.who img { max-height: 150px; margin-bottom: 40px; }
+.lp.who b { position: absolute; bottom: 0; background: var(--mustard); color: var(--ink); border-radius: 14px; padding: 2px 18px 4px; font-size: 26px; }
+.lask { flex: 1; display: flex; align-items: center; justify-content: center; gap: 36px; min-height: 0; }
+.lline { font-size: 46px; font-weight: 800; line-height: 1.3; }
+.spell { font-size: 88px; letter-spacing: 6px; }
+.gap { display: inline-block; min-width: 2.6em; border-bottom: 5px solid var(--coral); text-align: center; line-height: 1.1; color: var(--coral); }
+.spell .gap { min-width: .8em; }
+.lopts { display: flex; justify-content: center; gap: 22px; width: 100%; padding-bottom: 8px; }
+.lhead + .lopts { margin: auto 0; }
+.lopt { position: relative; background: var(--cream); border-radius: 32px; box-shadow: 0 7px 0 var(--line); padding: 14px 26px; min-height: 112px; display: flex; align-items: center; justify-content: center; gap: 14px; transition: transform .1s; }
+.lopt:active { transform: translateY(4px); }
+.lopts.words .lopt { flex: 0 1 300px; }
+.lopts.pics .lopt { width: 318px; height: 252px; padding: 0; }
+.lopts.pics .lp { transform: scale(.95); }
+.lopts.tf .lopt { width: 190px; }
+.lopt svg { width: 84px; height: 84px; }
+.lopt b { font-size: 44px; font-weight: 800; }
+.lopt i { font-style: normal; font-size: 30px; color: #fff; background: var(--blue); border-radius: 50%; width: 50px; height: 50px; line-height: 50px; text-align: center; flex: none; }
+.lopt.good, .ltile.good, .ltarget.done { box-shadow: 0 0 0 5px var(--sage); }
+.lopt.bad { opacity: .4; box-shadow: 0 0 0 5px var(--coral); pointer-events: none; }
+.lopt.bad, .ltile.bad, .lchip.bad, .ltarget.bad { animation: nope .35s; }
+.board.busy .lopt:not(.good):not(.bad) { opacity: .5; }
+.lfull { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; background: #e4ecd6; border-radius: 0 0 40px 40px; padding: 18px 20px 22px; text-align: center; animation: rise .25s; }
+.lfull .en { font-size: 42px; }
+.lvi { font-size: 24px; color: var(--soft); font-weight: 600; }
+.lrail { display: flex; align-items: flex-end; justify-content: center; gap: 10px; margin-top: auto; padding: 0 0 22px; }
+.lrail.train { border-bottom: 8px solid var(--soft); padding-bottom: 14px; min-width: 900px; margin-bottom: 26px; }
+.loco { width: 150px; height: 120px; flex: none; }
+.lslot { position: relative; min-width: 84px; height: 92px; border: 4px dashed var(--line); border-radius: 22px; background: var(--cream); display: grid; place-items: center; }
+.train .lslot { min-width: 122px; height: 80px; margin-bottom: 18px; border-radius: 16px 16px 10px 10px; }
+.train .lslot::before, .train .lslot::after { content: ""; position: absolute; bottom: -24px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); border: 7px solid var(--line); }
+.train .lslot::before { left: 12px; } .train .lslot::after { right: 12px; }
+.ltiles { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; min-height: 100px; margin-bottom: 22px; }
+.ltile, .lchip { background: var(--mustard); border-radius: 18px; font-size: 38px; font-weight: 800; box-shadow: 0 5px 0 #c79a35; touch-action: none; }
+.ltile { min-width: 80px; height: 84px; padding: 0 20px; }
+.train .ltile { height: 72px; font-size: 32px; padding: 0 16px; min-width: 114px; }
+.lslot .ltile { box-shadow: none; }
+.held { position: relative; z-index: 9; opacity: .92; }
+.lrail.go { animation: depart 1.3s ease-in forwards; }
+@keyframes depart { to { transform: translateX(-1400px); } }
+.board.clip { overflow: hidden; }
+.board.answered { padding-bottom: 132px; }
+.answered .lrail.train { margin-bottom: 0; }
+.lok { position: absolute; right: 34px; top: 4px; }
+.lfrom { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+.lfrom.bag { background: #dbe7f2; border-radius: 30px; padding: 14px 24px 18px; margin: 10px 0 14px; min-height: 96px; min-width: 700px; }
+.lchip { padding: 10px 24px; font-size: 32px; }
+.lchip.sel { background: var(--coral); box-shadow: 0 5px 0 #b55f4d; color: #fff; }
+.lto.bag { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; flex: 1; }
+.lto.bag .ltarget { background: var(--cream); border-radius: 24px; display: flex; align-items: center; gap: 10px; padding: 6px 16px; font-size: 29px; font-weight: 800; min-height: 112px; }
+.lto.bag small { display: block; font-size: 20px; color: var(--soft); font-weight: 600; }
+.lto.bag .lp { zoom: .5; flex: none; }
+.lto.bag .gap { min-width: 3em; }
+.lto.pics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; width: 100%; margin: 14px 0 20px; }
+.lto.pics .ltarget { background: var(--cream); border-radius: 28px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 10px; }
+.lto.pics .lp { zoom: .74; height: 230px; }
+.lfrom.pics { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+.lfrom.pics .lchip { font-size: 28px; min-height: 76px; }
+.lchip.used { font-size: 23px !important; background: #e4ecd6; box-shadow: none; padding: 6px 10px; margin-top: 8px; width: 94%; min-height: 0 !important; }
+.ldots { position: absolute; z-index: 19; left: 130px; top: 46px; display: flex; gap: 10px; }
+.ldots i { width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 5px solid var(--line); }
+.ldots .now { border-color: var(--blue); } .ldots .ok { background: var(--sage); border-color: var(--sage); } .ldots .miss { background: var(--mustard); border-color: var(--mustard); }
+.lgames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; width: 100%; }
+.lgame { background: var(--cream); border-radius: 30px; box-shadow: 0 6px 0 var(--line); height: 222px; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform .1s; }
+.lgame:active { transform: translateY(4px); }
+.lgame b { font-size: 30px; font-weight: 800; line-height: 1.2; }
+.lgame span { font-size: 20px; color: var(--soft); font-weight: 600; }
+.lgame em { display: flex; gap: 4px; margin-top: 4px; } .lgame em svg { width: 24px; height: 24px; }
+.lic { height: 88px; display: grid; place-items: center; } .lic img { max-height: 86px; } .lic > svg { width: 100px; height: 84px; }
+.abcs { display: flex; gap: 6px; }
+.abcs u { text-decoration: none; width: 54px; height: 60px; border-radius: 14px; background: var(--mustard); font-size: 36px; font-weight: 800; line-height: 58px; text-align: center; }
+.abcs .no { background: none; border: 4px dashed var(--coral); }
+.ltest { min-height: 92px; width: 100%; margin: 20px 0 0; font-size: 34px; }
+.ltest small { font-size: 21px; font-weight: 600; }
+.panel .lnote { font-size: 24px; color: var(--soft); font-weight: 600; margin-top: 10px; max-width: 760px; }
